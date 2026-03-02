@@ -18,3 +18,8 @@ jobs:
 
       - name: Build Complete
         run: echo "Build Successful!"
+      - name: Slack Notification
+        run: |
+          curl -X POST -H "Content-type: application/json" \
+          --data '{"text":"CI Pipeline Completed Successfully"}' \
+          ${{ secrets.SLACK_WEBHOOK_URL }}
